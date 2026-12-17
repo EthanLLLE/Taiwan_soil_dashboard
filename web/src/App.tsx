@@ -14,6 +14,14 @@ import { THEMES, ThemeContext } from './theme'
 import type { ThemeName } from './theme'
 import './App.css'
 
+// 部分瀏覽器政策或沙箱會禁止 localStorage，失敗時略過（使用預設值）
+function readSetting(key: string): string | null {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+function writeSetting(key: string, value: string) {
+  try { localStorage.setItem(key, value) } catch { /* 無法保存設定時忽略 */ }
+}
+
 type Page = 'overview' | 'compare' | 'quality'
 const PAGES: [Page, string][] = [['overview', '全國總覽'], ['compare', '區域比較'], ['quality', '資料品質']]
 const pageFromHash = (): Page => PAGES.find(([p]) => location.hash === `#${p}`)?.[0] ?? 'overview'
@@ -38,11 +46,11 @@ export default function App() {
   const [queryMsg, setQueryMsg] = useState<string | null>(null)
   const [page, setPage] = useState<Page>(pageFromHash)
   const [areas, setAreas] = useState<Area[] | null>(null)
-  const [themeName, setThemeName] = useState<ThemeName>(() => (localStorage.getItem('soil-theme') === 'dark' ? 'dark' : 'light'))
+  const [themeName, setThemeName] = useState<ThemeName>(() => (readSetting('soil-theme') === 'dark' ? 'dark' : 'light'))
 
   useEffect(() => {
     document.documentElement.dataset.theme = themeName
-    localStorage.setItem('soil-theme', themeName)
+    writeSetting('soil-theme', themeName)
   }, [themeName])
 
   useEffect(() => {

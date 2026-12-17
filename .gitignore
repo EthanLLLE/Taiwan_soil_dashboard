@@ -20,3 +20,7 @@ web/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 可攜版
+web/dist-portable/
+release/

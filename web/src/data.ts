@@ -94,13 +94,44 @@ export interface Bundle {
 export const NO_DISTRICT = 0xffff
 const BASE = `${import.meta.env.BASE_URL}data/`
 
+declare global {
+  interface Window { __SOIL_DATA__?: Record<string, unknown> }
+}
+
+/**
+ * 可攜版（建置模式 portable）以 <script> 載入 data/*.js，雙擊 index.html（file://）也能用；
+ * 一般版以 fetch 讀取原始檔。
+ */
+const PORTABLE = import.meta.env.MODE === 'portable'
+
+function loadScriptData(name: string): Promise<unknown> {
+  const store = (window.__SOIL_DATA__ ??= {})
+  if (name in store) return Promise.resolve(store[name])
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = `${BASE}${name}.js`
+    script.onload = () => (name in store ? resolve(store[name]) : reject(new Error(`${name} 內容不完整`)))
+    script.onerror = () => reject(new Error(`${name} 載入失敗，請確認 data 資料夾與 index.html 放在一起`))
+    document.head.appendChild(script)
+  })
+}
+
+function base64ToBuffer(text: string): ArrayBuffer {
+  const raw = atob(text)
+  const bytes = new Uint8Array(raw.length)
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i)
+  return bytes.buffer
+}
+
 async function json<T>(name: string): Promise<T> {
+  if (PORTABLE) return (await loadScriptData(name)) as T
   const response = await fetch(BASE + name)
   if (!response.ok) throw new Error(`${name} 載入失敗（${response.status}）`)
   return response.json() as Promise<T>
 }
 
 async function binary(name: string): Promise<ArrayBuffer> {
+  if (PORTABLE) return base64ToBuffer((await loadScriptData(name)) as string)
   const response = await fetch(BASE + name)
   if (!response.ok) throw new Error(`${name} 載入失敗（${response.status}）`)
   return response.arrayBuffer()

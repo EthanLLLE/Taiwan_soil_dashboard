@@ -37,6 +37,23 @@ npm run build    # 產出 web/dist，整個資料夾放到內網靜態主機即�
 
 `web/dist` 是純靜態檔案（約 21 MB，含資料），不需要後端。座標查詢與網格資料卡都在瀏覽器內完成，不需要執行 `soil_api`。
 
+## 可攜版（給沒有伺服器的電腦）
+
+```powershell
+cd web
+npm run build:portable
+```
+
+輸出到 `release/soil-dashboard/`（約 25 MB），內含 `index.html`、`data/` 與 `README.txt`。整個資料夾複製到其他電腦後，用 Edge 或 Chrome 雙擊 `index.html` 即可使用，不需要安裝軟體或網路。
+
+做法：`vite build --mode portable` 把 JS/CSS 內嵌進 `index.html`；`scripts/pack-portable.mjs` 把資料檔轉成 `<script>` 可載入的 `.js`（JSON 原樣、二進位檔轉 base64），因為瀏覽器在 `file://` 下不允許 `fetch` 本機檔案。
+
+壓縮成 zip：
+
+```powershell
+Compress-Archive -Path release\soil-dashboard -DestinationPath release\全國農田表土戰情儀表板-可攜版.zip
+```
+
 ## 資料處理規則
 
 - 指標檔（`fields/*.bin`）存原始值：缺值 NaN、零值 0、負值保留；前端以 > 0 判定有效。
