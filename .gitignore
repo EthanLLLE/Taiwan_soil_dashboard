@@ -1,0 +1,22 @@
+# Python
+pipeline/.venv/
+__pycache__/
+*.pyc
+
+# 原始資料（可由 README 的連結重新下載，約 91 MB）
+data/raw/
+
+# 產生的資料（由 build_soil.py / aggregate.py 重建）
+pipeline/soil-output*/
+pipeline/.soil-build-*/
+web/public/data/
+
+# 前端
+web/node_modules/
+web/dist/
+
+# 編輯器與系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
