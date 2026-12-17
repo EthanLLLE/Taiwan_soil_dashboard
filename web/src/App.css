@@ -11,7 +11,7 @@
 
 /* 頂列 */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.title { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .title h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: 0.04em; }
 .subtitle { color: var(--ink-2); font-size: 13px; }
 .filters { display: flex; align-items: center; gap: 12px; }
@@ -243,4 +243,5 @@ button.primary:disabled { opacity: 0.4; cursor: default; }
   .quality-side { grid-column: 1 / -1; flex-direction: row; }
   .quality-side > .panel { flex: 1; }
 }
-.credit { margin-top: 2px; color: var(--ink); font-size: 12px; }
+.brand { display: flex; flex-direction: column; gap: 1px; }
+.credit { color: var(--ink-2); font-size: 12px; white-space: nowrap; }

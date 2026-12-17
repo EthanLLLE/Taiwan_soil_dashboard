@@ -121,7 +121,10 @@ export default function App() {
     <div className={`app ${page === 'overview' ? '' : 'app-compare'}`}>
       <header className="top">
         <div className="title">
-          <h1>全國農田表土戰情儀表板</h1>
+          <div className="brand">
+            <h1>全國農田表土戰情儀表板</h1>
+            <span className="credit">製作：農業推廣科 李宗樺　｜　相關問題請洽 <a href="tel:+88634768216,410">03-4768216 分機 410</a></span>
+          </div>
           <nav className="tabs" aria-label="頁面">
             {PAGES.map(([p, label]) => (
               <button key={p} className={page === p ? 'on' : ''} aria-current={page === p ? 'page' : undefined} onClick={() => go(p)}>{label}</button>
@@ -246,7 +249,6 @@ export default function App() {
         資料來源：<a href={meta.source} target="_blank" rel="noreferrer">農業部 全台農田平地表土層土壤網格肥力資訊</a>（政府資料開放授權第 1 版）；
         行政區：內政部國土測繪中心 {meta.boundary_layer}，依網格中心歸屬。{meta.validity}。各欄單位與分級門檻待發布單位確認，
         分級為全國相對分位。{meta.limitation}
-        <div className="credit">製作：農業推廣科 李宗樺　｜　相關問題請洽 <a href="tel:+88634768216,410">03-4768216 分機 410</a></div>
       </footer>
     </div>
     </ThemeContext.Provider>
