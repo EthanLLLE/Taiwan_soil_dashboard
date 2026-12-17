@@ -1,5 +1,7 @@
 # 全國農田表土戰情儀表板
 
+製作：農業推廣科 李宗樺。相關問題請洽 03-4768216 分機 410。
+
 規劃見 [儀表板規劃.md](儀表板規劃.md)。資料處理沿用 [EthanLLLE/taiwan-soil-rag](https://github.com/EthanLLLE/taiwan-soil-rag)。
 
 ## 目錄

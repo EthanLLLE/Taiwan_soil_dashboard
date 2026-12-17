@@ -243,3 +243,4 @@ button.primary:disabled { opacity: 0.4; cursor: default; }
   .quality-side { grid-column: 1 / -1; flex-direction: row; }
   .quality-side > .panel { flex: 1; }
 }
+.credit { margin-top: 2px; color: var(--ink); font-size: 12px; }
